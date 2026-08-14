@@ -12,11 +12,22 @@ import WhatsAppIcon from '@/components/icons/WhatsAppIcon.astro';
 interface Props {
   title: string;
   description?: string;
+  socialImage?: string;
+  ogType?: 'website' | 'article';
+  includeLocaleAlternates?: boolean;
+  includeServiceSchema?: boolean;
 }
 
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
-const { title, description = t('description') } = Astro.props;
+const {
+  title,
+  description = t('description'),
+  socialImage,
+  ogType = 'website',
+  includeLocaleAlternates = true,
+  includeServiceSchema = true,
+} = Astro.props;
 const whatsappLink =
   'https://wa.me/5561991716125?text=Ol%C3%A1%2C%20vi%20seu%20site%20e%20gostaria%20de%20conversar';
 const contactEmail = 'gabriel@delima.net.br';
@@ -60,11 +71,14 @@ const buildLocalizedPath = (targetLocale: keyof typeof routes) => {
 
 const canonicalPath = buildLocalizedPath(locale);
 const canonicalUrl = new URL(canonicalPath, site);
-const alternateUrls = localeKeys.map((localeKey) => ({
-  locale: localeKey,
-  url: new URL(buildLocalizedPath(localeKey), site),
-}));
+const alternateUrls = includeLocaleAlternates
+  ? localeKeys.map((localeKey) => ({
+      locale: localeKey,
+      url: new URL(buildLocalizedPath(localeKey), site),
+    }))
+  : [];
 const xDefaultUrl = new URL(buildLocalizedPath(defaultLang), site);
+const socialImageUrl = socialImage ? new URL(socialImage, site) : undefined;
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -100,7 +114,9 @@ const serviceJsonLd = {
     contactType: 'sales',
   },
 };
-const structuredData = JSON.stringify([personJsonLd, serviceJsonLd]);
+const structuredData = JSON.stringify(
+  includeServiceSchema ? [personJsonLd, serviceJsonLd] : [personJsonLd]
+);
 ---
 
 <!doctype html>
@@ -113,8 +129,19 @@ const structuredData = JSON.stringify([personJsonLd, serviceJsonLd]);
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.toString()} />
+    {socialImageUrl ? <meta property="og:image" content={socialImageUrl.toString()} /> : null}
+    <meta name="twitter:card" content={socialImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImageUrl ? <meta name="twitter:image" content={socialImageUrl.toString()} /> : null}
     <link rel="canonical" href={canonicalUrl.toString()} />
-    <link rel="alternate" hrefLang="x-default" href={xDefaultUrl.toString()} />
+    {includeLocaleAlternates ? (
+      <link rel="alternate" hrefLang="x-default" href={xDefaultUrl.toString()} />
+    ) : null}
     {
       alternateUrls.map(({ locale: localeKey, url }) => (
         <link
