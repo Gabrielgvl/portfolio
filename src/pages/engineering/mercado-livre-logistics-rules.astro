@@ -1,0 +1,240 @@
+---
+import Layout from '@/layouts/Layout.astro';
+
+const engineeringHref = '/engineering';
+const emailLink = 'mailto:gabriel@delima.net.br?subject=Engineering%20conversation';
+---
+
+<Layout
+  title="Mercado Livre Logistics Rules | Engineering Case"
+  description="A sanitized engineering case about logistics restriction services, traceable decision systems, ML evaluation, and focused API performance work at Mercado Livre."
+  variant="engineering"
+  jobTitle="Senior Backend & Platform Engineer"
+  socialImage="/og/mercado-livre-logistics-rules.png"
+  socialImageWidth={1200}
+  socialImageHeight={630}
+  ogType="article"
+  includeLocaleAlternates={false}
+  includeServiceSchema={false}
+>
+  <article>
+    <header class="border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="container mx-auto px-4 py-16 sm:py-24">
+        <a href={engineeringHref} class="font-mono text-sm text-slate-500 dark:text-slate-400">
+          ← Engineering profile
+        </a>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <img src="/logos/mercado-livre.svg" alt="Mercado Livre" class="h-10 w-auto" />
+          <span
+            class="rounded-full border border-slate-300 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] text-slate-600 dark:border-slate-700 dark:text-slate-300"
+          >
+            Sanitized case
+          </span>
+        </div>
+        <h1
+          class="mt-7 max-w-4xl text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-6xl"
+        >
+          Logistics rules with traceability, validation, and room to change
+        </h1>
+        <p class="mt-6 max-w-3xl text-xl leading-8 text-slate-600 dark:text-slate-300">
+          Professional production work at Mercado Livre, described at a generalized architecture
+          level without proprietary business rules or implementation details.
+        </p>
+      </div>
+    </header>
+
+    <div
+      class="container mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:py-20 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]"
+    >
+      <aside class="h-fit lg:sticky lg:top-24">
+        <p
+          class="font-mono text-xs uppercase tracking-[0.3em] text-accent-600 dark:text-accent-400"
+        >
+          At a glance
+        </p>
+        <dl class="mt-6 divide-y divide-slate-200 dark:divide-slate-800">
+          <div class="py-4 first:pt-0">
+            <dt class="text-sm text-slate-500 dark:text-slate-400">Domain</dt>
+            <dd class="mt-1 font-medium text-slate-900 dark:text-slate-100">
+              Logistics restrictions
+            </dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-sm text-slate-500 dark:text-slate-400">Primary systems</dt>
+            <dd class="mt-1 font-medium text-slate-900 dark:text-slate-100">
+              Go and Python services
+            </dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-sm text-slate-500 dark:text-slate-400">Measured result</dt>
+            <dd class="mt-1 font-medium text-slate-900 dark:text-slate-100">
+              10% improvement in one API response path
+            </dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-sm text-slate-500 dark:text-slate-400">Disclosure</dt>
+            <dd class="mt-1 font-medium text-slate-900 dark:text-slate-100">
+              Sanitized for public review
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="space-y-14">
+        <section aria-labelledby="context-heading">
+          <p
+            class="font-mono text-xs uppercase tracking-[0.3em] text-accent-600 dark:text-accent-400"
+          >
+            01 / Context
+          </p>
+          <h2
+            id="context-heading"
+            class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white"
+          >
+            A rules-heavy logistics domain
+          </h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600 dark:text-slate-300">
+            Logistics restrictions depend on several dimensions of a shipment and its route. The
+            work needed to support those decisions across services while keeping the behavior
+            understandable and safe to evolve.
+          </p>
+        </section>
+
+        <section aria-labelledby="problem-heading">
+          <p
+            class="font-mono text-xs uppercase tracking-[0.3em] text-accent-600 dark:text-accent-400"
+          >
+            02 / Problem
+          </p>
+          <h2
+            id="problem-heading"
+            class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white"
+          >
+            Complexity was both a correctness and a latency problem
+          </h2>
+          <p class="mt-5 leading-8 text-slate-600 dark:text-slate-300">
+            Restriction decisions combined weight, dimensions, domains, and route rules. That made
+            change management, diagnosis, and response performance connected concerns: a rule system
+            that is difficult to trace is also difficult to validate before and after a rollout.
+          </p>
+        </section>
+
+        <section aria-labelledby="approach-heading">
+          <p
+            class="font-mono text-xs uppercase tracking-[0.3em] text-accent-600 dark:text-accent-400"
+          >
+            03 / Approach
+          </p>
+          <h2
+            id="approach-heading"
+            class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white"
+          >
+            Build explicit decision paths and reusable service boundaries
+          </h2>
+          <ul class="mt-6 space-y-5 text-lg leading-8 text-slate-600 dark:text-slate-300">
+            <li class="border-l-2 border-accent-500 pl-5">
+              Built Go and Python services and shared backend toolkits for logistics restrictions
+              used across multiple services and teams.
+            </li>
+            <li class="border-l-2 border-accent-500 pl-5">
+              Designed a versioned, traceable Go decision engine for weight, dimensions, domains,
+              and route rules.
+            </li>
+            <li class="border-l-2 border-accent-500 pl-5">
+              Built a third-party API → Go → BigQuery pipeline for historical logistics analysis.
+            </li>
+            <li class="border-l-2 border-accent-500 pl-5">
+              Trained and deployed a production ML classifier for air-transport eligibility, with
+              monitoring based on recall, accuracy, and precision.
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="validation-heading">
+          <p
+            class="font-mono text-xs uppercase tracking-[0.3em] text-accent-600 dark:text-accent-400"
+          >
+            04 / Validation &amp; rollout
+          </p>
+          <h2
+            id="validation-heading"
+            class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white"
+          >
+            Treat rollout safety as part of the system
+          </h2>
+          <p class="mt-5 leading-8 text-slate-600 dark:text-slate-300">
+            The decision engine was validated through shadow tests and metric comparison before
+            relying on the new behavior. Rule changes also used safer rollout controls. The
+            classifier was monitored with recall, accuracy, and precision so model behavior remained
+            visible after deployment.
+          </p>
+        </section>
+
+        <section
+          aria-labelledby="result-heading"
+          class="rounded-2xl border border-accent-500/40 bg-accent-50/60 p-6 dark:bg-accent-950/20 sm:p-8"
+        >
+          <p
+            class="font-mono text-xs uppercase tracking-[0.3em] text-accent-700 dark:text-accent-300"
+          >
+            05 / Measured result
+          </p>
+          <h2
+            id="result-heading"
+            class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white"
+          >
+            A focused performance improvement
+          </h2>
+          <p class="mt-5 text-lg leading-8 text-slate-700 dark:text-slate-200">
+            Focused performance and caching work improved one API response path by 10%, while the
+            surrounding validation and rollout controls reduced the risk of changing complex rules.
+          </p>
+        </section>
+
+        <section aria-labelledby="lessons-heading">
+          <p
+            class="font-mono text-xs uppercase tracking-[0.3em] text-accent-600 dark:text-accent-400"
+          >
+            06 / Lessons &amp; trade-offs
+          </p>
+          <h2
+            id="lessons-heading"
+            class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white"
+          >
+            Make correctness inspectable before optimizing the path
+          </h2>
+          <p class="mt-5 leading-8 text-slate-600 dark:text-slate-300">
+            In a rules-heavy system, traceability is a performance enabler as much as a correctness
+            property: it gives engineers a way to compare behavior, isolate expensive paths, and
+            roll out changes with evidence. The trade-off is deliberate structure around versioning,
+            validation, and monitoring instead of an opaque shortcut that is faster to change once
+            but harder to trust.
+          </p>
+        </section>
+
+        <section
+          class="border-t border-slate-200 pt-8 dark:border-slate-800"
+          aria-label="Case disclosure"
+        >
+          <p class="text-sm leading-6 text-slate-500 dark:text-slate-400">
+            This case is sanitized. It omits proprietary implementation details, private repository
+            names, customer data, internal URLs, credentials, and operational thresholds. The
+            architecture is generalized for public review.
+          </p>
+          <a href={engineeringHref} class="mt-6 inline-flex font-medium"
+            >← Back to engineering profile</a
+          >
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <div class="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-midnight-950">
+    <div class="container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-10">
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Interested in the engineering behind the work?
+      </p>
+      <a href={emailLink} class="font-medium">Start a conversation →</a>
+    </div>
+  </div>
+</Layout>
