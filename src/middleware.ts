@@ -38,7 +38,14 @@ const getHeaderLocale = (header: string | null): string | null => {
 export const onRequest = defineMiddleware(({ request, url }, next) => {
   const { pathname } = url;
 
-  if (pathname.startsWith('/_astro') || publicFile.test(pathname) || localePrefix.test(pathname)) {
+  const isEngineeringPath = pathname === '/engineering' || pathname.startsWith('/engineering/');
+
+  if (
+    pathname.startsWith('/_astro') ||
+    publicFile.test(pathname) ||
+    localePrefix.test(pathname) ||
+    isEngineeringPath
+  ) {
     return next();
   }
 

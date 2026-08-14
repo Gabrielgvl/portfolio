@@ -3,17 +3,17 @@ import '../styles/global.css';
 import { getLocaleFromUrl, useTranslations } from '../i18n/utils';
 import { defaultLang, routes, showDefaultLang } from '../i18n/ui';
 import Navigation from '@/components/Navigation.astro';
-import ToptalBadge from '@/components/ToptalBadge.astro';
-import EmailIcon from '@/components/icons/EmailIcon.astro';
-import LinkedInIcon from '@/components/icons/LinkedInIcon.astro';
-import GitHubIcon from '@/components/icons/GitHubIcon.astro';
-import WhatsAppIcon from '@/components/icons/WhatsAppIcon.astro';
+import EngineeringFooter from '@/components/EngineeringFooter.astro';
 
 interface Props {
   title: string;
   description?: string;
   socialImage?: string;
+  socialImageWidth?: number;
+  socialImageHeight?: number;
   ogType?: 'website' | 'article';
+  variant?: 'commercial' | 'engineering';
+  jobTitle?: string;
   includeLocaleAlternates?: boolean;
   includeServiceSchema?: boolean;
 }
@@ -24,18 +24,18 @@ const {
   title,
   description = t('description'),
   socialImage,
+  socialImageWidth,
+  socialImageHeight,
   ogType = 'website',
+  variant = 'commercial',
+  jobTitle,
   includeLocaleAlternates = true,
   includeServiceSchema = true,
 } = Astro.props;
-const whatsappLink =
-  'https://wa.me/5561991716125?text=Ol%C3%A1%2C%20vi%20seu%20site%20e%20gostaria%20de%20conversar';
 const contactEmail = 'gabriel@delima.net.br';
 const contactPhone = '+55 61 99171-6125';
 const linkedInLink = 'https://linkedin.com/in/gabriel-vinhaes';
 const githubLink = 'https://github.com/Gabrielgvl';
-const emailSubject = encodeURIComponent(t('cta.email_subject'));
-const emailLink = `mailto:${contactEmail}?subject=${emailSubject}`;
 const site = Astro.site ?? new URL('https://gabriel.delima.net.br');
 const hrefLangMap = {
   en: 'en',
@@ -79,12 +79,16 @@ const alternateUrls = includeLocaleAlternates
   : [];
 const xDefaultUrl = new URL(buildLocalizedPath(defaultLang), site);
 const socialImageUrl = socialImage ? new URL(socialImage, site) : undefined;
+const Footer =
+  variant === 'engineering'
+    ? EngineeringFooter
+    : (await import('@/components/CommercialFooter.astro')).default;
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Gabriel Vinhaes de Lima',
   url: canonicalUrl.toString(),
-  jobTitle: t('meta.role'),
+  jobTitle: jobTitle ?? t('meta.role'),
   email: contactEmail,
   telephone: contactPhone,
   sameAs: [linkedInLink, githubLink],
@@ -134,14 +138,26 @@ const structuredData = JSON.stringify(
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl.toString()} />
     {socialImageUrl ? <meta property="og:image" content={socialImageUrl.toString()} /> : null}
+    {
+      socialImageWidth ? (
+        <meta property="og:image:width" content={String(socialImageWidth)} />
+      ) : null
+    }
+    {
+      socialImageHeight ? (
+        <meta property="og:image:height" content={String(socialImageHeight)} />
+      ) : null
+    }
     <meta name="twitter:card" content={socialImageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {socialImageUrl ? <meta name="twitter:image" content={socialImageUrl.toString()} /> : null}
     <link rel="canonical" href={canonicalUrl.toString()} />
-    {includeLocaleAlternates ? (
-      <link rel="alternate" hrefLang="x-default" href={xDefaultUrl.toString()} />
-    ) : null}
+    {
+      includeLocaleAlternates ? (
+        <link rel="alternate" hrefLang="x-default" href={xDefaultUrl.toString()} />
+      ) : null
+    }
     {
       alternateUrls.map(({ locale: localeKey, url }) => (
         <link
@@ -173,7 +189,7 @@ const structuredData = JSON.stringify(
       class="fixed w-full bg-white/75 dark:bg-midnight-950/80 backdrop-blur-sm z-50 border-b border-slate-200/60 dark:border-slate-800/70"
     >
       <div class="container mx-auto px-4">
-        <Navigation />
+        <Navigation variant={variant} />
       </div>
     </header>
 
@@ -181,76 +197,6 @@ const structuredData = JSON.stringify(
       <slot />
     </main>
 
-    <footer
-      class="bg-white dark:bg-midnight-950 border-t border-slate-200/60 dark:border-slate-800/70"
-    >
-      <div class="container mx-auto px-4 py-10">
-        <div
-          class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
-        >
-          <div
-            class="flex items-center justify-center gap-3 text-center text-slate-600 dark:text-slate-400 lg:justify-start lg:text-left"
-          >
-            <span
-              class="h-8 w-8 shrink-0 rounded-full bg-slate-100/80 dark:bg-midnight-900/80 ring-1 ring-slate-200/70 dark:ring-slate-700/60 flex items-center justify-center overflow-hidden p-0.5"
-            >
-              <img
-                src="/logos/gvl-logo.png"
-                alt="Gabriel Vinhaes de Lima logo"
-                class="h-full w-full object-contain"
-              />
-            </span>
-            <span>
-              © {new Date().getFullYear()}
-              {t('footer.copyright')}
-            </span>
-          </div>
-
-          <div class="flex justify-center">
-            <ToptalBadge />
-          </div>
-
-          <nav
-            aria-label="Contact links"
-            class="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 lg:justify-end"
-          >
-            <a
-              href={emailLink}
-              class="inline-flex min-h-11 items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-accent-500"
-            >
-              <EmailIcon class="h-4 w-4" />
-              {t('footer.email')}
-            </a>
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-accent-500"
-            >
-              <WhatsAppIcon class="h-4 w-4" />
-              {t('footer.whatsapp')}
-            </a>
-            <a
-              href={linkedInLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-accent-500"
-            >
-              <LinkedInIcon class="h-4 w-4" />
-              {t('footer.linkedin')}
-            </a>
-            <a
-              href={githubLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-accent-500"
-            >
-              <GitHubIcon class="h-4 w-4" />
-              {t('footer.github')}
-            </a>
-          </nav>
-        </div>
-      </div>
-    </footer>
+    <Footer />
   </body>
 </html>

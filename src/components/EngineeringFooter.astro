@@ -1,0 +1,53 @@
+---
+import EmailIcon from '@/components/icons/EmailIcon.astro';
+import GitHubIcon from '@/components/icons/GitHubIcon.astro';
+import LinkedInIcon from '@/components/icons/LinkedInIcon.astro';
+
+const engineeringPath = '/engineering';
+const casePath = '/engineering/mercado-livre-logistics-rules';
+const emailPath = 'mailto:gabriel@delima.net.br?subject=Engineering%20conversation';
+const githubPath = 'https://github.com/Gabrielgvl';
+const linkedInPath = 'https://linkedin.com/in/gabriel-vinhaes';
+---
+
+<footer class="bg-white dark:bg-midnight-950 border-t border-slate-200/60 dark:border-slate-800/70">
+  <div
+    class="container mx-auto flex flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <div>
+      <a href={engineeringPath} class="font-semibold text-slate-900 dark:text-white">
+        Gabriel Vinhaes de Lima
+      </a>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        Senior Backend &amp; Platform Engineer
+      </p>
+    </div>
+
+    <nav aria-label="Engineering profile links" class="flex flex-wrap gap-x-5 gap-y-3 text-sm">
+      <a href={engineeringPath}>Engineering</a>
+      <a href={casePath}>Mercado Livre case</a>
+      <a href={emailPath} class="inline-flex items-center gap-2">
+        <EmailIcon class="h-4 w-4" />
+        Email
+      </a>
+      <a
+        href={githubPath}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2"
+      >
+        <GitHubIcon class="h-4 w-4" />
+        GitHub
+      </a>
+      <a
+        href={linkedInPath}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2"
+      >
+        <LinkedInIcon class="h-4 w-4" />
+        LinkedIn
+      </a>
+    </nav>
+  </div>
+</footer>

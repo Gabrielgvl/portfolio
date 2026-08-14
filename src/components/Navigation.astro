@@ -2,27 +2,54 @@
 import { getLocaleFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
 import LocaleSwitcher from './LocaleSwitcher.astro';
 
+interface Props {
+  variant?: 'commercial' | 'engineering';
+}
+
+const { variant = 'commercial' } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 const translatePath = useTranslatedPath(locale);
 const homePath = translatePath('/');
+const engineeringPath = '/engineering';
+const casePath = '/engineering/mercado-livre-logistics-rules';
+const githubPath = 'https://github.com/Gabrielgvl';
+const emailPath = 'mailto:gabriel@delima.net.br?subject=Engineering%20conversation';
 
-const navItems = [
-  { href: homePath, text: t('nav.home') },
-  { href: translatePath('/casos'), text: t('nav.cases') },
-  { href: `${homePath}#services`, text: t('nav.services') },
-  { href: `${homePath}#about`, text: t('nav.about') },
-  { href: `${homePath}#contact`, text: t('nav.contact') },
-];
+type NavItem = {
+  href: string;
+  text: string;
+  external?: boolean;
+};
+
+const navItems: NavItem[] =
+  variant === 'engineering'
+    ? [
+        { href: engineeringPath, text: 'Engineering' },
+        { href: casePath, text: 'Mercado Livre case' },
+        { href: githubPath, text: 'GitHub', external: true },
+        { href: emailPath, text: 'Contact' },
+      ]
+    : [
+        { href: homePath, text: t('nav.home') },
+        { href: translatePath('/casos'), text: t('nav.cases') },
+        { href: `${homePath}#services`, text: t('nav.services') },
+        { href: `${homePath}#about`, text: t('nav.about') },
+        { href: `${homePath}#contact`, text: t('nav.contact') },
+      ];
+const brandPath = variant === 'engineering' ? engineeringPath : homePath;
+const roleLabel = variant === 'engineering' ? 'Senior Backend & Platform Engineer' : t('nav.role');
 ---
 
 <nav class="relative flex items-center justify-between h-16">
   <div class="flex items-center gap-3">
     <a
-      href={homePath}
+      href={brandPath}
       class="flex items-center gap-3 text-sm sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-white"
     >
-      <span class="h-8 w-8 rounded-full bg-slate-100/80 dark:bg-midnight-900/80 ring-1 ring-slate-200/70 dark:ring-slate-700/60 flex items-center justify-center overflow-hidden p-0.5">
+      <span
+        class="h-8 w-8 rounded-full bg-slate-100/80 dark:bg-midnight-900/80 ring-1 ring-slate-200/70 dark:ring-slate-700/60 flex items-center justify-center overflow-hidden p-0.5"
+      >
         <img
           src="/logos/gvl-logo.png"
           alt="Gabriel Vinhaes de Lima logo"
@@ -31,9 +58,11 @@ const navItems = [
       </span>
       <span>Gabriel Vinhaes de Lima</span>
     </a>
-    <span class="hidden sm:inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+    <span
+      class="hidden sm:inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400"
+    >
       <span class="h-1.5 w-1.5 rounded-full bg-accent-400 animate-pulse-soft"></span>
-      {t('nav.role')}
+      {roleLabel}
     </span>
   </div>
 
@@ -43,6 +72,8 @@ const navItems = [
       navItems.map((item) => (
         <a
           href={item.href}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
           class="text-sm font-medium text-slate-600 hover:text-accent-500 dark:text-slate-300 dark:hover:text-accent-400 transition-colors"
         >
           {item.text}
@@ -50,8 +81,7 @@ const navItems = [
       ))
     }
 
-    <!-- Language Switcher -->
-    <LocaleSwitcher />
+    {variant === 'commercial' ? <LocaleSwitcher /> : null}
 
     <button
       id="theme-toggle"
@@ -114,6 +144,8 @@ const navItems = [
         navItems.map((item) => (
           <a
             href={item.href}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
             class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800"
           >
             {item.text}
