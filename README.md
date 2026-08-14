@@ -1,13 +1,30 @@
-# Astro with Tailwind
+# Gabriel Vinhaes — Engineering Portfolio
+
+Source for [gabriel.delima.net.br](https://gabriel.delima.net.br), including the recruiter-facing engineering profile, sanitized case studies, and selected public work.
+
+## Main routes
+
+- [Engineering profile](https://gabriel.delima.net.br/engineering) — backend, platform, distributed systems, cloud reliability, and applied AI.
+- [Versioned logistics rules](https://gabriel.delima.net.br/engineering/mercado-livre-logistics-rules) — a sanitized case study about evolving logistics decision rules safely.
+
+## Stack
+
+- Astro 5
+- Tailwind CSS
+- TypeScript
+- Cloudflare adapter
+
+## Local development
+
+Use the Node and pnpm versions pinned in `package.json`.
 
 ```sh
-npm create astro@latest -- --template with-tailwindcss
+pnpm install
+pnpm dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/with-tailwindcss)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/with-tailwindcss)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/with-tailwindcss/devcontainer.json)
+Production build:
 
-Astro comes with [Tailwind](https://tailwindcss.com) support out of the box. This example showcases how to style your Astro project with Tailwind.
-
-For complete setup instructions, please see our [Tailwind Integration Guide](https://docs.astro.build/en/guides/integrations-guide/tailwind).
+```sh
+pnpm build
+```
